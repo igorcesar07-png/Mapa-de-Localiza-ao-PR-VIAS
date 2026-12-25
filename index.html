@@ -760,5 +760,5 @@ $('fr').onchange=$('ft').onchange=filt;$('fs').onchange=()=>{detail();list();pai
 $('clr').onclick=()=>{$('fr').value=$('ft').value='';$('fs').value='cbt';filt()};
 
 map.on('click',()=>sel>=0&&tap(sel));$('app').addEventListener('click',e=>{if(sel>=0&&e.target.isConnected&&!e.target.closest('#map,#det>*,button,a,input,select,label,summary'))tap(sel)});addEventListener('keydown',e=>{if(e.key==='Escape'&&sel>=0)tap(sel)});pick(-1);new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);
-let rw=0;const ro=new ResizeObserver(()=>{map.invalidateSize();const w=$('map').clientWidth;if(w!==rw&&rw){const v=sel>=0?[S[sel]]:S.filter(vis);if(v.length){map.stop();map.fitBounds(G.latLngBounds(v.flatMap(s=>s.p.map(p=>p.slice(1)))),{paddingTopLeft:[34,96],paddingBottomRight:[34,30],maxZoom:11.5,animate:false})}}rw=w});ro.observe($('map'));
+let rw=0;const ro=new ResizeObserver(()=>{map.invalidateSize();const w=$('map').clientWidth;if(w!==rw&&rw){const v=sel>=0?[S[sel]]:S.filter(vis);if(v.length){map.fitBounds(G.latLngBounds(v.flatMap(s=>s.p.map(p=>p.slice(1)))),{paddingTopLeft:[34,96],paddingBottomRight:[34,30],maxZoom:11.5,animate:false})}}rw=w});ro.observe($('map'));
 }</script></body></html>
